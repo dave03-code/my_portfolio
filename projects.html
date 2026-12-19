@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio | Projects</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+    header { background-color: var(--surface); padding: 1rem 1.5rem; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #334155; }
+    .nav-container { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.25rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .menu-btn { background: none; border: 1px solid var(--muted); color: var(--text); padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+    nav ul { list-style: none; display: none; flex-direction: column; gap: 1rem; padding-top: 1rem; }
+    nav ul.open { display: flex; }
+    nav a { color: var(--text); text-decoration: none; font-weight: 500; }
+    nav a:hover, nav a.active { color: var(--accent); }
+
+    @media (min-width: 768px) {
+      .menu-btn { display: none; }
+      nav ul { display: flex; flex-direction: row; padding-top: 0; gap: 1.5rem; }
+    }
+
+    main { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; }
+
+    /* Filter Buttons */
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .filter-btn { background: var(--surface); color: var(--text); border: 1px solid #334155; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: 500; }
+    .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card { background-color: var(--surface); padding: 1.5rem; border-radius: 8px; border: 1px solid #334155; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.hide { display: none; }
+    .card h2 { font-size: 1.25rem; color: var(--accent); margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .tags { margin-bottom: 1.25rem; }
+    .tag { display: inline-block; background: #0f172a; color: var(--accent); font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 4px; margin-right: 0.4rem; }
+    .links a { color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600; margin-right: 1rem; }
+    .links a:hover { text-decoration: underline; }
+
+    footer { text-align: center; padding: 2rem 1.5rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid #334155; margin-top: 4rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">DevPortfolio</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+    </div>
+    <nav class="nav-container">
+      <ul id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>My Projects</h1>
+    <p class="subtitle">Filter by category to explore my coding projects and automation tools.</p>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="python">Python</button>
+      <button class="filter-btn" data-filter="web">Web Dev</button>
+      <button class="filter-btn" data-filter="Node.js">PWA</button>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-category="python">
+        <div>
+          <h2>Whatsapp Document Bot</h2>
+          <p>Automated Python script using APIs to fetch and deliver requested PDF documents via messaging.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">REST API</span>
+          </div>
+        </div>
+        <div class="links">
+          <a href="#" target="_blank">In Progress &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="web">
+        <div>
+          <h2>Responsive Multi-Page Portfolio</h2>
+          <p>A fast, mobile-first portfolio website coded on Android and deployed via GitHub Pages.</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+        <div class="links">
+          <a href="index.html">Live Site &rarr;</a>
+          <a href="#" target="_blank">GitHub Repo &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="python">
+        <div>
+          <h2>Web Scraper & Data Cleaner</h2>
+          <p>Collects structured pricing and product data from public websites and exports clean CSV reports.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+          </div>
+        </div>
+        <div class="links">
+          <a href="#" target="_blank">In Progress &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="web">
+        <div>
+          <h2>Cryptohub Academy</h2>
+          <p>A beginner-to-novice crypto academy that pairs plain-English lessons with risk-free Web3 testnet labs so learners gain real-world wallet and transaction experience.</p>
+          <div class="tags">
+            <span class="tag">Astro+ TypeScript</span>
+            <span class="tag">Web3 Testnet lab</span>
+          </div>
+        </div>
+        <div class="links">
+          <a href="#" target="_blank">Live Demo &rarr;</a>
+          <a href="#" target="_blank">GitHub Repo &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="Node.js">
+        <div>
+          <h2>SnapSound</h2>
+          <p>A Music ID that allows users to search unknown songs using realtime user recorded song snippets</p>
+          <div class="tags">
+            <span class="tag">Node.js</span>
+          </div>
+        </div>
+        <div class="links">
+          <a href="#" target="_blank">In Progress&rarr;</a>
+          <a href="#" target="_blank">GitHub Repo &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="web">
+        <div>
+          <h2>HabariHub</h2>
+          <p>A News Aggregator website that uses RSS to fetch and collect realtime news from different verified sources into one place.</p>
+          <div class="tags">
+            <span class="tag">React Native</span>
+            <span class="tag">RSS & API's</span>
+          </div>
+        </div>
+        <div class="links">
+          <a href="#" target="_blank">In Progress &rarr;</a>
+          <a href="#" target="_blank">GitHub repo&rarr;</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Onyango David Onyango</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Project Category Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        cards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hide');
+          } else {
+            card.classList.add('hide');
+          }
+        });
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
